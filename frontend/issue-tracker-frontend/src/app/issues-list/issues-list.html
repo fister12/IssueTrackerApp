@@ -1,0 +1,54 @@
+<div class="issues-list">
+  <h2>Issues</h2>
+
+  <div class="filters">
+    <input type="text" [(ngModel)]="searchTerm" (input)="onSearch()" placeholder="Search by title" />
+
+    <select [(ngModel)]="statusFilter" (change)="onFilter()">
+      <option value="">All Statuses</option>
+      <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+    </select>
+
+    <select [(ngModel)]="priorityFilter" (change)="onFilter()">
+      <option value="">All Priorities</option>
+      <option *ngFor="let priority of priorities" [value]="priority">{{ priority }}</option>
+    </select>
+
+    <input type="text" [(ngModel)]="assigneeFilter" (input)="onFilter()" placeholder="Filter by assignee" />
+
+    <button (click)="createIssue()">Create Issue</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th (click)="onSort('id')">ID</th>
+        <th (click)="onSort('title')">Title</th>
+        <th (click)="onSort('status')">Status</th>
+        <th (click)="onSort('priority')">Priority</th>
+        <th (click)="onSort('assignee')">Assignee</th>
+        <th (click)="onSort('updatedAt')">Updated At</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let issue of filteredIssues" (click)="viewIssue(issue)">
+        <td>{{ issue.id }}</td>
+        <td>{{ issue.title }}</td>
+        <td>{{ issue.status }}</td>
+        <td>{{ issue.priority }}</td>
+        <td>{{ issue.assignee }}</td>
+        <td>{{ issue.updatedAt | date:'short' }}</td>
+        <td (click)="$event.stopPropagation()">
+          <button (click)="editIssue(issue)">Edit</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pagination">
+    <button [disabled]="currentPage <= 1" (click)="onPageChange(currentPage - 1)">Previous</button>
+    <span>Page {{ currentPage }} of {{ totalPages }}</span>
+    <button [disabled]="currentPage >= totalPages" (click)="onPageChange(currentPage + 1)">Next</button>
+  </div>
+</div>
